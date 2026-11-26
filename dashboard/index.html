@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-row">
+    <div class="brand"><span class="pulse" aria-hidden="true"></span><span class="brand-name">TOKEN RADAR</span><span class="brand-model" id="modelTag"></span></div>
+    <div class="mast-meta" id="mastMeta"></div>
+  </div>
+  <h1>Which protocol without a token is worth farming?</h1>
+  <p class="lede">Every protocol below records no token, yet locks real value. The radar ranks them by an
+  implied value built only from the snapshot's own figures — TVL, seven-day growth, how long it has
+  run with no token, and how many chains it reaches — and gives each one a concrete farm plan with
+  costs and times. Nothing here predicts a token launch; a protocol that records no token may still
+  have one its record does not carry.</p>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<nav class="views" aria-label="Views">
+  <button id="tabBoard" type="button" aria-pressed="true">Board</button>
+  <button id="tabLive" type="button" aria-pressed="false">Live tokens</button>
+  <span class="views-note" id="viewNote"></span>
+</nav>
+
+<section class="controls" id="controls" aria-label="Filter and sort the board">
+  <label class="field">Search
+    <input id="q" type="search" placeholder="Name or slug…" autocomplete="off">
+  </label>
+  <label class="field">Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="field">Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <label class="field">Sort by
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age without a token</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <div class="panel">
+    <div class="table-wrap">
+      <table id="boardTable">
+        <thead><tr>
+          <th><button type="button" data-sort="rank">Rank</button></th>
+          <th><button type="button" data-sort="name">Protocol</button></th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th><button type="button" data-sort="tvl">TVL</button></th>
+          <th><button type="button" data-sort="growth">7d</button></th>
+          <th><button type="button" data-sort="age">Age</button></th>
+          <th><button type="button" data-sort="rank">Implied value</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <table id="liveTable" hidden>
+        <thead><tr>
+          <th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Market cap</th>
+        </tr></thead>
+        <tbody id="liveRows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or pick another category.</p>
+  </div>
+
+  <section class="method panel" aria-label="How the radar scores">
+    <h2>How the implied value is built</h2>
+    <p class="formula" id="formula"></p>
+    <p>TVL is the value already locked in the protocol. Seven-day growth is its momentum, clamped to
+    −80%…+200% so one wild week cannot decide the board. Age is how long the protocol has run with no
+    token: a longer run means a bigger pent-up launch, capped at four years. Chain count is how widely
+    it is deployed, capped at ten chains. The same function scores every row; no name is ever
+    special-cased. Wrapped, staked and bridged products of tokens that already trade are left out,
+    as are exchanges and versioned pools — the snapshot's own watchlist rule, applied to the whole
+    universe. Protocols whose token already trades are shown under Live tokens at the market's own
+    value and never ranked.</p>
+  </section>
+</main>
+
+<aside class="detail" id="detail" hidden aria-label="Protocol detail">
+  <div class="detail-head">
+    <div><div class="sub" id="dSub"></div><h2 id="dName"></h2></div>
+    <button class="close" id="dClose" type="button">Close</button>
+  </div>
+  <div class="detail-grid" id="dFacts"></div>
+  <section class="detail-section">
+    <h3>Implied value — the model, step by step</h3>
+    <div class="equation" id="dEquation"></div>
+  </section>
+  <section class="detail-section">
+    <h3>Farm plan</h3>
+    <ol class="steps" id="dSteps"></ol>
+  </section>
+  <p class="detail-note">“Records no token” is what the snapshot says — not proof the protocol has
+  none. Farm with money you can afford to leave in the position, and never pay anyone to claim for you.</p>
+</aside>
+
+<footer>
+  <p id="sourceLine"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
